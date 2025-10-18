@@ -1,0 +1,27 @@
+import pandas as pd
+
+def analyze_student_scores(file_path):
+    # Load data
+    df = pd.read_csv(file_path)
+
+    # Show basic info and data preview
+    print("Student Scores Data:")
+    print(df.info())
+    print(df.head())
+
+    # Calculate average score per student
+    df['Average'] = df[['Math', 'English', 'Science']].mean(axis=1)
+    print("\nAverage Score per Student:")
+    print(df[['Student', 'Average']])
+
+    # Find the top student based on average score
+    top_student = df.loc[df['Average'].idxmax()]
+    print(f"\nTop Student: {top_student['Student']} with average score {top_student['Average']:.2f}")
+
+    # Calculate average score per subject
+    subject_averages = df[['Math', 'English', 'Science']].mean()
+    print("\nAverage Score per Subject:")
+    print(subject_averages)
+
+if __name__ == "__main__":
+    analyze_student_scores("student_scores.csv")
